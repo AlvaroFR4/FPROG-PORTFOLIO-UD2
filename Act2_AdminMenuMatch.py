@@ -27,4 +27,3 @@ match option:
         
     case _:
         print("Unknown option")
-        
