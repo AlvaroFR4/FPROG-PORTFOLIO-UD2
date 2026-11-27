@@ -3,8 +3,7 @@
 ## 2.11 - Reversed word
 | Input | Expected output | Real output |
 | :--- | :--- | :--- |
-| `Python` | `n`, `o`, `h`, `t`, `y`, `P` (one per line) | `n`, `o`, `h`, `t`, `y`, `P` |
-| `a` | `a` | `a` |
+| `foreground` | `d`, `n`, `u`, `o`, `r`, `g`, `e`, `r`, `o`, `f` (one per line) | `d`, `n`, `u`, `o`, `r`, `g`, `e`, `r`, `o`, `f` |
 
 ## 3.1 - Numbers 1 to 50 (continue & break)
 | Input | Expected output | Real output |
@@ -14,26 +13,27 @@
 ## 3.3 - Safe integer input
 | Input | Expected output | Real output |
 | :--- | :--- | :--- |
-| `42` | `You entered: 42` | `You entered: 42` |
-| `hello` | `That is not an integer number` | `That is not an integer number` |
-| `3.14` | `That is not an integer number` | `That is not an integer number` |
+| `123` | `You entered: 123` | `You entered: 123` |
+| `asdf` | `That is not an integer number` | `That is not an integer number` |
+| `34.4` | `That is not an integer number` | `That is not an integer number` |
 
 ## 3.5 - Safe division (try-except-else-finally)
 | Input | Expected output | Real output |
 | :--- | :--- | :--- |
-| `10`, `2` | `Result: 5.0` + `End of the operation` | `Result: 5.0` + `End of the operation` |
-| `10`, `0` | `You cannot divide by zero.` + `End of the operation` | `You cannot divide by zero.` + `End of the operation` |
-| `abc`, `2` | `You must enter valid numbers.` + `End of the operation` | `You must enter valid numbers.` + `End of the operation` |
+| `99`, `3` | `Result: 33.0` + `End of the operation` | `Result: 33.0` + `End of the operation` |
+| `5`, `0` | `You cannot divide by zero.` + `End of the operation` | `You cannot divide by zero.` + `End of the operation` |
+| `abc` | `You must enter valid numbers.` + `End of the operation` | `You must enter valid numbers.` + `End of the operation` |
 
 ## 3.6 - CPU usage validation (raise)
 | Version & Input | Expected output | Real output |
 | :--- | :--- | :--- |
-| v1: `55` | `CPU usage: 55.0%` | `CPU usage: 55.0%` |
-| v1: `120` | `CPU usage must be between 0 and 100.` | `CPU usage must be between 0 and 100.` |
-| v2: `-5`, `abc`, `0` | Rejects `-5` and `abc`, then prints `CPU usage accepted: 0.0%` | `CPU usage accepted: 0.0%` |
+| v1: `69` | `CPU usage: 69.0%` | `CPU usage: 69.0%` |
+| v1: `121` | `ValueError: CPU usage must be between 0 and 100.` | `ValueError: CPU usage must be between 0 and 100.` |
+| v2: `69` | `CPU usage: 69.0%` | `CPU usage: 69.0%` |
+| v2: `121`, `gdsf`, `50` | Prints `Invalid value, try again` for `121` and `gdsf`, then `CPU usage: 50.0%` | `Invalid value, try again` (x2), then `CPU usage: 50.0%` |
 
 ## 3.7 - Largest and smallest until "end"
 | Input | Expected output | Real output |
 | :--- | :--- | :--- |
-| `5`, `-2`, `abc`, `14`, `end` | Warning on `abc`, then `Largest: 14`, `Smallest: -2` | `Largest: 14`, `Smallest: -2` |
+| `34`, `56`, `43`, `rw`, `2`, `end` | Prints `Invalid input, ignored.` on `rw`, then `Largest: 56` and `Smallest: 2` | `Invalid input, ignored.`, `Largest: 56`, `Smallest: 2` |
 | `end` | `No numbers were entered.` | `No numbers were entered.` |
